@@ -2,7 +2,7 @@ package org.example;
 
 public class estudiantes_poo {
     private static int contador_alumnos = 0;
-    private static int generar_nia = 1;
+    private static int generar_nia = 0;
     // es static pertenece a la clase, es final constante no cambia, guarda el patron del correo
     private static final String correo_format = "^[A-Za-z0-9+_.-]+@alu.edu.gva.es$";
     private String nombre;
@@ -19,9 +19,13 @@ public class estudiantes_poo {
         this.email = email;
 
     }
+    public estudiantes_poo(String nombre){
+        this(nombre,"","");
+    }
 
     // los metodos static no dependen de los objetos, por eso se llaman con el nombre de la clase
     public static boolean validar_correo(String correo) {
+
         return correo.matches(correo_format);
     }
 
