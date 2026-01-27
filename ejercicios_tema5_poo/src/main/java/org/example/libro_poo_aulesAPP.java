@@ -1,11 +1,13 @@
 package org.example;
 
 public class libro_poo_aulesAPP {
-    static void main() {
+    static <libro_poo_aules> void main() {
         libro_poo_aules libro1 = new libro_poo_aules("harry potter", "rowley");
-        System.out.println(libro1.toString());
-        //libro1.prestar();
-        //libro1.prestar();
-        libro1.devoler();
+
+
+        //libro1.prestar()
+        estudiantes_poo alumno1 = new estudiantes_poo("Alex", "1 daw", "alex@alu.edu.gva.es");
+        libro1.prestar(alumno1);
+
     }
 }
