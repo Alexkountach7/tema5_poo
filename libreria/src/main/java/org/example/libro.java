@@ -1,22 +1,32 @@
 package org.example;
 
+import java.time.LocalDateTime;
+
 public class libro {
+
     private static int cantidad_libros = 0;
     private static int libros_disponibles = 0;
+
     private String titulo;
     private String Autor;
     private String libroID;
     private boolean disponible;
 
-    public libro(String titulo, String autor) {
+    private estudiante estudianteprestado;
+    private editorial editorial;
+
+    public libro(String titulo, String autor, editorial editorial) {
         this.titulo = titulo;
         this.Autor = autor;
+        this.editorial = editorial;
         this.disponible = true;
+
         cantidad_libros++;
         this.libroID = calcularid();
         libros_disponibles++;
 
-
+        this.estudianteprestado = null;
+        editorial.añadirlibro(this);
     }
 
     private String calcularid() {
@@ -27,62 +37,61 @@ public class libro {
         } else {
             return "lib" + cantidad_libros;
         }
-
-
     }
 
-    public void prestar() {
-        if (disponible) {
-            disponible = false;
-            System.out.println("El libro ha sido prestado con exito");
-            libros_disponibles = libros_disponibles - 1;
-        } else {
+    public prestamo prestar(estudiante e) {
+
+        if (!disponible) {
             System.out.println("el libro esta prestado");
+            return null;
         }
+
+        if (e.getLibroprestado().contains(this)) {
+            System.out.println("el estudiante ya tiene este libro");
+            return null;
+        }
+
+        disponible = false;
+        estudianteprestado = e;
+        e.añadirlibro(this);
+        libros_disponibles--;
+
+        prestamo p = new prestamo(e, this, LocalDateTime.now());
+        return p;
     }
 
     public void devolver() {
-        if (!disponible) {
-            disponible = true;
-            libros_disponibles = libros_disponibles + 1;
-            System.out.println("el libro ha sido devuelto con exito");
-        } else {
-            System.out.println("no estaba prestado, no se puede devolver");
+        if (disponible) {
+            System.out.println("no estaba prestado");
+            return;
         }
-    }
 
-    public boolean isDisponible (){
-        return disponible;
-    }
+        estudianteprestado.borrarlibro(this);
+        estudianteprestado = null;
+        disponible = true;
+        libros_disponibles++;
 
-    public static int getCantidad_libros() {
-        return cantidad_libros;
-    }
-    public static int getLibros_disponibles() {
-        return libros_disponibles;
+        System.out.println("el libro ha sido devuelto");
     }
 
     public String getTitulo() {
         return titulo;
     }
 
-    public void setTitulo(String titulo){
-        this.titulo = titulo;
+    public boolean isDisponible() {
+        return disponible;
     }
-    public String getAutor() {
-        return Autor;
+
+    public static int getCantidad_libros() {
+        return cantidad_libros;
     }
-    public void setAutor(String Autor){
-        this.Autor = Autor;
+
+    public static int getLibros_disponibles() {
+        return libros_disponibles;
     }
 
     @Override
-    public String toString (){
-        return "titulo " +titulo +
-                "Autor " +Autor+
-                "disponible " +disponible+
-                "cantidad de libro " +cantidad_libros+
-                "libros disponibles " +libros_disponibles;
+    public String toString() {
+        return libroID + " " + titulo + " " + Autor;
     }
-
-    }
+}
